@@ -1,0 +1,9 @@
+# Additional calculation dependencies tested in xin under WSL/Linux.
+-r requirements-tested.txt
+xarray==2023.7.0
+geopandas==0.14.2
+geopy==2.4.1
+pyproj==3.6.1
+shapely==2.0.6
+tqdm==4.67.1
+h5netcdf==1.5.0
