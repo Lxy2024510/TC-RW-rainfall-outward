@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24783985.svg)](https://doi.org/10.5281/zenodo.24783985)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-This repository accompanies the revised manuscript **“Rapid weakening of tropical cyclones shifts rainfall outward.”** It contains the calculation and plotting code for the manuscript, Extended Data and point-by-point response. The workflow examines how the radial distribution of tropical cyclone heavy rainfall changes during rapid weakening (RW).
+This repository accompanies the manuscript **“Rapid weakening of tropical cyclones shifts rainfall outward.”** It contains the calculation and plotting code for the manuscript, Extended Data and point-by-point response. The workflow examines how the radial distribution of tropical cyclone heavy rainfall changes during rapid weakening (RW).
 
 ## Get the data and archived results
 
@@ -73,16 +73,37 @@ TC-RW-rainfall-outward/
 └── LICENSE
 ```
 
-## Recompute the observational analyses
+## Reproducing the calculation workflow
 
-Install the calculation dependencies to rerun analyses from the supplied records.
+The calculation workflow is provided under `Cal_code_revision/`. Scripts beginning with `RUN1`, `RUN2`, and so forth should generally be run in ascending numerical order within each subdirectory. Install the calculation dependencies from the repository root.
 
 ```bash
 python -m pip install -r requirements-calculation.txt
-python Cal_code_revision/First_RW/rebuild_composites.py --output-dir Results_revision/Calculation/First_RW_384
 ```
 
-The example regenerates five first-RW composite tables for 384 tropical cyclones. The [calculation guide](Cal_code_revision/README.md) documents the sensitivity tests, exposure comparisons, radial mass-flux calculations and the numbered preprocessing stages. The full preprocessing workflow requires the original provider files under `Data/Raw/`, including IBTrACS, MSWEP, IMERG, CMORPH, ERA5, the GSHHG coastline and LandScan. The processed archive supports figure generation and the prepared-record workflows listed in the calculation guide.
+The main processing stages follow this order.
+
+```text
+IBTrACS preparation
+        ↓
+Rainfall extraction and 24-h window construction
+        ↓
+Environmental and dynamical-variable processing
+        ↓
+Bootstrap and other statistical analyses
+        ↓
+Population-exposure analysis
+        ↓
+Figure and table generation
+```
+
+- `Cal_code_revision/IBTrACS/` prepares the best-track data, coastline distances and tropical cyclone motion.
+- `Cal_code_revision/MSWEP/` performs the primary rainfall analysis.
+- `Cal_code_revision/IMERG/` and `Cal_code_revision/CMORPH/` support the rainfall-product sensitivity analyses.
+- `Cal_code_revision/ERA5/` processes environmental variables and atmospheric diagnostics, including SST, RH, VWS, vertical motion, convergence and radial mass flux.
+- `Cal_code_revision/EXPOSURE/` performs the population-exposure analysis.
+
+Full preprocessing requires the original provider files under `Data/Raw/`. The processed archive supplies the inputs for the prepared-record analyses, figures and table. See the [calculation guide](Cal_code_revision/README.md) for input paths and detailed instructions.
 
 ## Citation and license
 
